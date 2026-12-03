@@ -56,3 +56,38 @@ You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tes
 from chatbot import ask, all_answers
 from agent import run_agent
 ```
+## Day 12 – SQL Data Quality and Python
+
+### SQL Data Quality
+
+Created `sql/data-quality.sql` containing five SQL queries to validate database data quality. The queries check for potential data issues such as missing values, invalid records, and inconsistencies in the database.
+
+### Python Basics
+
+Created `python_basics/` to store Python learning exercises and practice files from the Python tutorial.
+
+### Profile Validator
+
+Created `src/profile_validator.py` by translating the Week 2 TypeScript profile validator into Python.
+
+The program:
+- Creates three test users with different notification settings.
+- Uses the `get()` dictionary method to safely access potentially missing keys.
+- Returns `False` when settings or notifications are missing.
+- Prints the notification status for all three users.
+
+To run the validator:
+
+```bash
+python src/profile_validator.py
+```
+
+Expected output:
+
+```text
+User 1: True
+User 2: False
+User 3: False
+```
+
+The implementation demonstrates how Python handles missing dictionary keys compared with TypeScript optional chaining and nullish coalescing.
