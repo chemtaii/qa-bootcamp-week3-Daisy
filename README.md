@@ -91,3 +91,38 @@ User 3: False
 ```
 
 The implementation demonstrates how Python handles missing dictionary keys compared with TypeScript optional chaining and nullish coalescing.
+
+### Running the Python Tests
+
+Activate the virtual environment and run:
+
+```powershell
+pytest -v
+```
+
+To run individual test files:
+
+```powershell
+pytest tests/test_pytest_basics.py -v
+pytest tests/test_profile_validator.py -v
+pytest tests/test_api.py -v
+pytest tests/test_cart.py -v
+pytest tests/test_shop_data.py -v
+```
+
+### Test Coverage
+
+- `test_pytest_basics.py`: Tests Python assertions, comparisons, exception handling and parameterized tests.
+- `test_profile_validator.py`: Tests notification settings, including missing and optional settings.
+- `test_api.py`: Tests the Toolshop products API, including response status, product count, product name and price.
+- `test_cart.py`: Tests adding products to a cart, retrieving cart contents and handling missing quantity.
+- `test_shop_data.py`: Runs SQLite data-quality checks for orders with valid customers and unique customer email addresses.
+- `test_setup.py`: Checks whether the Python environment meets the required version.
+
+### Database Test Results
+
+The SQLite data-quality tests currently identify:
+- 3 orders without matching customer records.
+- 4 customer records involved in duplicate email addresses.
+
+These failures expose existing data-quality issues in `data/shop.db`. The database is opened in read-only mode by the test fixture.
