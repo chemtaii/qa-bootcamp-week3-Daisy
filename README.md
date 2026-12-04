@@ -91,3 +91,18 @@ User 3: False
 ```
 
 The implementation demonstrates how Python handles missing dictionary keys compared with TypeScript optional chaining and nullish coalescing.
+
+
+## Running tests
+
+Run the regression tests in the `tests/` directory:
+
+```bash
+pytest
+```
+
+Run today's AI evaluation experiments separately:
+
+```bash
+pytest experiments/
+```
