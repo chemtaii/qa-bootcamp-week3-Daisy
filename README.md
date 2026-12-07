@@ -106,3 +106,57 @@ Run today's AI evaluation experiments separately:
 ```bash
 pytest experiments/
 ```
+
+
+## Capstone Testing
+
+### Running the tests
+
+1. Create a virtual environment:
+   `python -m venv venv`
+2. Activate it:
+   `.\venv\Scripts\Activate.ps1`
+3. Install dependencies:
+   `pip install -r requirements.txt`
+4. Run all tests:
+   `pytest -v`
+5. View expected failure reasons:
+   `pytest -rx`
+
+### Test coverage
+
+| Test file | Coverage |
+|---|---|
+| `tests/test_agent.py` | Agent tool selection, cancellations, refunds and status enquiries. |
+| `tests/test_capstone_ai.py` | Capstone AI agent cancellation and unauthorised refund scenarios. |
+| `tests/test_capstone_db.py` | Database customer references, duplicate emails and order quantities. |
+| `tests/test_setup.py` | Basic project setup checks. |
+
+### Known defects and expected failures
+
+Tests marked with `pytest.mark.xfail(strict=True)` document known defects:
+
+- Order 1002: repeated order lookups and unexpected emails during cancellation.
+- Order 2002: unexpected refund when cancellation is requested for a delivered order.
+- Order 1003: cancellation attempted during a status-only enquiry.
+- Some orders reference customers that do not exist.
+- Some customer email addresses are duplicated.
+- Some order items have zero or negative quantities.
+
+The `strict=True` setting makes pytest fail if an expected failure unexpectedly passes. This alerts us that a known defect may have been fixed and its test should be reviewed.
+
+### Chatbot repeatability experiment
+
+The chatbot experiment is outside the automated test suite because it evaluates response consistency.
+
+Run it with:
+
+`$env:PYTHONPATH = "$PWD\src"`
+`python experiments/chatbot_repeatability.py`
+
+It checks five scenarios, with five attempts per scenario. Its criteria are manually defined and are not verified against an independent returns policy.
+
+### Continuous Integration
+
+GitHub Actions runs the automated test suite whenever code is pushed. Its configuration is stored in `.github/workflows/tests.yml`.
+
