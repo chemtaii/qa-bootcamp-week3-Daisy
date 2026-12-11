@@ -1,28 +1,43 @@
 import requests
 
-
 BASE_URL = "https://api.practicesoftwaretesting.com"
-
-PRODUCT_ID = "01M8XEPE26YE03ATGF1H0GWDPZ"
 
 
 def test_adding_product_to_cart_works(cart):
     print("Cart ID:", cart)
 
-    # Add a product to the cart
+    # Get an available product from the Products API
+    products_response = requests.get(
+        f"{BASE_URL}/products",
+        timeout=10
+    )
+
+    assert products_response.status_code == 200
+
+    products_data = products_response.json()
+    first_product = products_data["data"][0]
+    product_id = first_product["id"]
+
+    print("Product selected:", first_product["name"])
+    print("Product ID:", product_id)
+
+    # Add the product to the cart
     response = requests.post(
         f"{BASE_URL}/carts/{cart}",
         json={
-            "product_id": PRODUCT_ID,
+            "product_id": product_id,
             "quantity": 1
         },
         timeout=10
     )
 
+    print("Add product status:", response.status_code)
+    print("Add product response:", response.text)
+
     assert response.status_code == 200
     assert response.json()["result"] == "item added or updated"
 
-    # Retrieve the cart
+    # Confirm the product was added
     cart_response = requests.get(
         f"{BASE_URL}/carts/{cart}",
         timeout=10
@@ -32,9 +47,8 @@ def test_adding_product_to_cart_works(cart):
 
     cart_data = cart_response.json()
 
-    # Check that the product is in the cart
     assert any(
-        item["product_id"] == PRODUCT_ID
+        item["product_id"] == product_id
         for item in cart_data["cart_items"]
     )
 
@@ -42,15 +56,10 @@ def test_adding_product_to_cart_works(cart):
 def test_missing_quantity_is_rejected(cart):
     print("Cart ID:", cart)
 
-    # Attempt to add a product without specifying quantity
     response = requests.post(
         f"{BASE_URL}/carts/{cart}",
-        json={
-            "product_id": PRODUCT_ID
-        },
-        headers={
-            "Accept": "application/json"
-        },
+        json={"product_id": "01M8XEPE26YE03ATGF1H0GWDPZ"},
+        headers={"Accept": "application/json"},
         timeout=10
     )
 
