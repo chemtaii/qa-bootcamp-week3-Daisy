@@ -182,6 +182,4 @@ The results are based on manually defined answer criteria. They should not be tr
 
 ### Continuous Integration
 
-GitHub Actions runs the automated test suite whenever code is pushed to the repository.
-
-The workflow is defined in `.github/workflows/tests.yml`.
+GitHub Actions runs the automated test suite whenever code is pushed to the repository. The workflow is defined in `.github/workflows/tests.yml`.
